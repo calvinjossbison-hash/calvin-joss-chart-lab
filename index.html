@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calvin Joss | Kill Zone Chart Lab</title>
+<meta name="claude:search" content="A welcoming interactive forex chart lab by Calvin Joss of The Infinite Trading Hub. A simulated trading day plays out on a white chart with deep blue buy candles and black sell candles. Trades only trigger inside the London and New York kill zones after a liquidity sweep and displacement, and only when the target pays at least 1:2. Includes Instagram and WhatsApp contact links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0a0a0a;--mute:#5b6472;--line:#e3e8f0;--blue:#0b2a9e;--y:#ffd21f;--g:#0a9b4a;--r:#d63041;--soft:#f6f8fc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:3px solid var(--ink)}
+.brand{font-family:Unbounded,system-ui,sans-serif;font-weight:900;font-size:17px}
+.brand small{display:block;font-family:Manrope,sans-serif;font-weight:600;font-size:12px;color:var(--mute)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;color:#000;background:var(--y)}
+a.btn.wa{background:var(--g);color:#fff}
+a.btn:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{padding:26px 0 18px;max-width:760px}
+h1{font-family:Unbounded,system-ui,sans-serif;font-weight:900;font-size:clamp(34px,8vw,64px);line-height:1;margin:0 0 12px;letter-spacing:-.02em}
+.hero p{font-size:clamp(15px,2.4vw,18px);margin:0;color:#222}
+.strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft);border:1px solid var(--line);border-left:6px solid #aab3c5;border-radius:12px;padding:10px 14px;margin:10px 0}
+.strip.on{border-left-color:var(--blue);background:#eef2ff}
+.clock{font-family:Unbounded,sans-serif;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+#msg{font-weight:600;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.grp{display:flex;gap:3px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+button{font:inherit;font-weight:800;font-size:13px;color:var(--mute);background:transparent;border:0;border-radius:8px;padding:8px 11px;cursor:pointer;min-height:36px}
+button[aria-pressed="true"]{background:var(--blue);color:#fff}
+button:hover{color:var(--ink)}button[aria-pressed="true"]:hover{color:#fff}
+button.go{background:var(--y);color:#000}
+button.ln{border:1px solid var(--line)}
+.cv{position:relative;height:clamp(320px,54vh,470px);border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);touch-action:pan-y}
+canvas{display:block;width:100%;height:100%}
+#read{min-height:22px;margin:8px 2px 0;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+#read b{color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);font-weight:600;margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat span{color:var(--mute);font-size:12px;font-weight:600}
+.stat b{display:block;font-family:Unbounded,sans-serif;font-size:22px;margin-top:2px;font-variant-numeric:tabular-nums}
+.eq{height:130px;margin-top:8px}
+h2{font-family:Unbounded,sans-serif;font-size:16px;margin:26px 0 8px}
+ol{margin:0;padding-left:22px;max-width:70ch}ol li{margin-bottom:6px}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.join{margin-top:28px;background:var(--ink);color:#fff;border-radius:16px;padding:22px}
+.join h2{margin:0 0 6px;font-size:20px}
+.join p{margin:0 0 14px;color:#d7dbe4;max-width:60ch}
+.note{color:var(--mute);font-size:12px;margin-top:18px;max-width:75ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div class="brand">Calvin Joss<small>The Infinite Trading Hub</small></div>
+  <div class="links">
+    <a class="btn" href="https://www.instagram.com/calvin_joss_bison.official/" target="_blank" rel="noopener">Follow on Instagram</a>
+    <a class="btn wa" href="https://wa.me/254748842308" target="_blank" rel="noopener">WhatsApp me</a>
+  </div>
+</div>
+
+<section class="hero">
+  <h1>Welcome, trader.</h1>
+  <p>I’m Calvin Joss, and this is how I trade at The Infinite Trading Hub. Watch a full day play out below: price sweeps liquidity inside a kill zone, shows its hand, and I only enter when the target pays at least 1:2. No chasing and no guessing.</p>
+</section>
+
+<div class="strip" id="strip"><span class="clock" id="clk">00:00 EAT</span><span id="msg">Loading the day…</span></div>
+
+<div class="card">
+  <div class="bar">
+    <div class="grp" id="pairs" role="group" aria-label="Pair"></div>
+    <div class="grp" id="spd" role="group" aria-label="Speed">
+      <button data-s="1" aria-pressed="true">1x</button><button data-s="3" aria-pressed="false">3x</button><button data-s="8" aria-pressed="false">8x</button>
+    </div>
+    <div class="grp" role="group" aria-label="Overlays">
+      <button data-o="zones" aria-pressed="true">Kill zones</button>
+      <button data-o="liq" aria-pressed="true">Liquidity</button>
+      <button data-o="sig" aria-pressed="true">Trade boxes</button>
+    </div>
+    <button class="go" id="play">Pause</button>
+    <button class="ln" id="reset">Reset</button>
+  </div>
+  <div class="cv"><canvas id="c" aria-label="Simulated forex candlestick chart"></canvas></div>
+  <div id="read">Hover or touch the chart to read a candle.</div>
+  <div class="legend"><span><i style="background:#0b2a9e"></i>Buy candle</span><span><i style="background:#000"></i>Sell candle</span><span><i style="background:#e6edff;border:1px solid #c9d6ff"></i>London kill zone</span><span><i style="background:#fff6c9;border:1px solid #f0dc80"></i>New York kill zone</span></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><span>Win rate</span><b id="wr">0%</b></div>
+  <div class="stat"><span>Net result</span><b id="nr">0R</b></div>
+  <div class="stat"><span>Trades taken</span><b id="tc">0</b></div>
+  <div class="stat"><span>Skipped, under 1:2</span><b id="sk">0</b></div>
+</div>
+
+<h2>Equity curve in R</h2>
+<div class="card eq"><canvas id="e" aria-label="Equity curve"></canvas></div>
+
+<h2>The plan</h2>
+<ol>
+  <li>Mark the Asia range before the London kill zone opens at 10:00 EAT.</li>
+  <li>Wait inside a kill zone for price to sweep the high or low, then close back inside.</li>
+  <li>Enter on the displacement candle, with the stop just beyond the sweep.</li>
+  <li>Take the trade only if the opposite liquidity pays 1:2 or better. Otherwise skip it.</li>
+</ol>
+
+<section class="join">
+  <h2>Trade with me</h2>
+  <p>Follow on Instagram for daily setups and breakdowns, or send me a message on WhatsApp to join the mentorship.</p>
+  <div class="links">
+    <a class="btn" href="https://www.instagram.com/calvin_joss_bison.official/" target="_blank" rel="noopener">@calvin_joss_bison.official</a>
+    <a class="btn wa" href="https://wa.me/254748842308?text=Hi%20Calvin%2C%20I%20saw%20your%20chart%20lab." target="_blank" rel="noopener">DM +254 748 842 308</a>
+  </div>
+</section>
+
+<p class="note">Prices are simulated for learning and demonstration. All times are East Africa Time (EAT). Trading carries risk and this is not financial advice.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const PAIRS={'EUR/USD':{p:1.085,v:.00035,d:5},'GBP/USD':{p:1.27,v:.00045,d:5},'XAU/USD':{p:2650,v:1.4,d:2},'BTC/USD':{p:97000,v:85,d:0}};
+const TPC=6,Z={asia:[12,36],lon:[40,52],ny:[60,72]},BLUE='#0b2a9e';
+let pair='EUR/USD',candles,tk,k,day,drift,cen,kz,trade,log,eq,skipped,nid,speed=1,running=true,hover=null,o={zones:true,liq:true,sig:true};
+const inR=(a,z)=>a>=z[0]&&a<z[1];
+const fmt=v=>v.toFixed(PAIRS[pair].d);
+const hhmm=a=>String(Math.floor(a/4)).padStart(2,'0')+':'+String((a%4)*15).padStart(2,'0');
+function vol(a){return a<12?.4:a<36?.55:a<40?.8:a<52?1.4:a<60?.7:a<72?1.3:.55}
+function lvl(z){const a=candles.filter(c=>c.day===day&&inR(c.k,z));return a.length<3?null:{hi:Math.max(...a.map(c=>c.h)),lo:Math.min(...a.map(c=>c.l))}}
+function liq(){if(kz.id)return kz.lv;if(k>=12&&k<60){const a=lvl(Z.asia);return a&&{...a,nh:'Asia high',nl:'Asia low'}}return null}
+function startKZ(id){
+  const lv=id==='London'?lvl(Z.asia):lvl([40,60]);
+  if(!lv){kz={id:null};return}
+  Object.assign(lv,id==='London'?{nh:'Asia high',nl:'Asia low'}:{nh:'London high',nl:'London low'});
+  kz={id,lv,sweep:null,done:false,res:'',rr:0,n:0,plan:{sw:Math.random()<.5?-1:1,stage:Math.random()<.8?0:3}};
+}
+function bias(p,P){
+  if(kz.id){
+    const pl=kz.plan,lv=kz.lv,buf=Math.max((lv.hi-lv.lo)*.12,P.v*2);
+    if(pl.stage===0){if((pl.sw>0?p>lv.hi+buf:p<lv.lo-buf)||kz.n>14)pl.stage=1;return pl.sw*1.3}
+    if(pl.stage===1){if(pl.sw>0?p<lv.lo:p>lv.hi)pl.stage=2;return -pl.sw*1.2}
+    if(pl.stage===3)return pl.sw*.5;
+    return 0;
+  }
+  if(k>=12&&k<36)return Math.max(-1.6,Math.min(1.6,-(p-cen)/(P.v*9)));
+  return drift*1.2;
+}
+function tick(silent){
+  const P=PAIRS[pair],c=candles[candles.length-1];
+  drift=drift*.97+(Math.random()-.5)*.25;
+  c.c+=(bias(c.c,P)*.5+(Math.random()-.5)*2.2)*P.v*vol(k);
+  c.h=Math.max(c.h,c.c);c.l=Math.min(c.l,c.c);
+  if(!silent)check();
+  if(++tk%TPC===0)closeCandle(silent);
+}
+function closeCandle(silent){
+  const c=candles[candles.length-1];
+  if(kz.id){kz.n++;if(!silent)scan(c)}
+  if(k===95&&trade&&!silent)fin(+(((c.c-trade.e)*trade.side)/trade.risk).toFixed(1));
+  k=(k+1)%96;if(k===0){day++;cen=c.c}
+  if(k===Z.lon[0])startKZ('London');else if(k===Z.ny[0])startKZ('New York');else if(k===52||k===72)kz={id:null};
+  candles.push({id:nid++,o:c.c,h:c.c,l:c.c,c:c.c,k,day});
+  if(candles.length>600)candles.splice(0,100);
+}
+function scan(c){
+  if(kz.done||trade)return;
+  const P=PAIRS[pair],lv=kz.lv,prev=candles.slice(-11,-1),ab=prev.reduce((s,x)=>s+Math.abs(x.c-x.o),0)/Math.max(1,prev.length);
+  let s=kz.sweep;
+  if(s&&c.id-s.id>8)kz.sweep=s=null;
+  if(!s){
+    if(c.h>lv.hi&&c.c<lv.hi){c.sw=-1;kz.sweep={side:-1,ext:c.h,id:c.id,h:c.h,l:c.l}}
+    else if(c.l<lv.lo&&c.c>lv.lo){c.sw=1;kz.sweep={side:1,ext:c.l,id:c.id,h:c.h,l:c.l}}
+    return;
+  }
+  s.ext=s.side<0?Math.max(s.ext,c.h):Math.min(s.ext,c.l);
+  const conf=s.side<0?(c.c<s.l&&c.c<c.o):(c.c>s.h&&c.c>c.o);
+  if(!conf||Math.abs(c.c-c.o)<ab*.8)return;
+  const e=c.c,risk=Math.max(Math.abs((s.side<0?s.ext+P.v*.6:s.ext-P.v*.6)-e),P.v*2),tp=s.side<0?lv.lo:lv.hi,rr=(tp-e)*s.side/risk;
+  kz.done=true;
+  if(rr>=2){kz.res='taken';trade={side:s.side,e,sl:e-s.side*risk,tp,rr,risk,id:c.id}}
+  else{kz.res='skip';kz.rr=Math.max(0,rr);skipped++;c.skip=Math.max(0,rr);stats()}
+}
+function check(){
+  if(!trade)return;
+  const p=candles[candles.length-1].c,t=trade,sl=t.side>0?p<=t.sl:p>=t.sl,tp=t.side>0?p>=t.tp:p<=t.tp;
+  if(sl||tp)fin(tp?+t.rr.toFixed(1):-1);
+}
+function fin(r){log.push({id:trade.id,side:trade.side,e:trade.e,r});eq.push(+(eq[eq.length-1]+r).toFixed(1));trade=null;stats()}
+function stats(){
+  const w=log.filter(x=>x.r>0).length,net=eq[eq.length-1];
+  $('#wr').textContent=log.length?Math.round(w/log.length*100)+'%':'0%';
+  const n=$('#nr');n.textContent=(net>0?'+':'')+net.toFixed(1)+'R';n.className=net>0?'pos':net<0?'neg':'';
+  $('#tc').textContent=log.length;$('#sk').textContent=skipped;
+}
+function status(){
+  let m,on=true;
+  if(trade)m=(trade.side>0?'Buy':'Sell')+' running with a target of 1:'+trade.rr.toFixed(1)+'. Stop sits just beyond the sweep.';
+  else if(kz.id){
+    if(kz.done)m=kz.res==='skip'?'Setup skipped. It paid only 1:'+kz.rr.toFixed(1)+', below my 1:2 minimum.':'Trade closed. Done for this kill zone.';
+    else if(kz.sweep){const b=kz.sweep.side<0;m=kz.id+': '+(b?kz.lv.nh:kz.lv.nl)+' swept. Waiting for a displacement candle to '+(b?'sell':'buy')+'.'}
+    else m=kz.id+' kill zone: watching '+kz.lv.nh+' and '+kz.lv.nl+' for a sweep.';
+  }else{on=false;m=k<40?'Outside a kill zone. Next: London at 10:00 EAT.':k<60?'Outside a kill zone. Next: New York at 15:00 EAT.':'Session over. Next: London at 10:00 EAT.'}
+  $('#msg').textContent=m;$('#strip').className='strip'+(on?' on':'');$('#clk').textContent=hhmm(k)+' EAT';
+}
+function init(){
+  const P=PAIRS[pair];candles=[];log=[];eq=[0];trade=null;skipped=0;tk=0;k=0;day=0;drift=0;nid=0;kz={id:null};cen=P.p;
+  candles.push({id:nid++,o:P.p,h:P.p,l:P.p,c:P.p,k,day});
+  for(let i=0;i<TPC*(96+38);i++)tick(true);
+  stats();
+}
+
+function fit(cv){
+  const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,w,h]
+}
+const cv=$('#c'),F='Manrope,system-ui,sans-serif';
+function draw(){
+  const[x,W,H]=fit(cv),AX=62,pw=W-AX,N=Math.max(30,Math.min(100,Math.floor(pw/8))),T=24,B=24;
+  x.clearRect(0,0,W,H);
+  const vis=candles.slice(-N),n=vis.length,cw=pw/N,off=(N-n)*cw,last=vis[n-1];
+  let lo=Math.min(...vis.map(c=>c.l)),hi=Math.max(...vis.map(c=>c.h));
+  if(trade&&o.sig){lo=Math.min(lo,trade.sl,trade.tp);hi=Math.max(hi,trade.sl,trade.tp)}
+  const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+  const X=i=>off+(i+.5)*cw,Y=p=>H-B-(p-lo)/(hi-lo)*(H-T-B);
+  x.textBaseline='middle';
+  if(o.zones)vis.forEach((c,i)=>{
+    const col=inR(c.k,Z.asia)?'#f0f2f6':inR(c.k,Z.lon)?'#e6edff':inR(c.k,Z.ny)?'#fff6c9':null;
+    if(col){x.fillStyle=col;x.fillRect(X(i)-cw/2,0,cw+.5,H-B)}
+    const lab=c.k===12?'Asia range':c.k===40?'London kill zone':c.k===60?'New York kill zone':'';
+    if(lab){x.fillStyle='#44506a';x.font='800 10px '+F;x.textAlign='left';x.fillText(lab,X(i)-cw/2+4,11)}
+  });
+  x.font='11px '+F;
+  for(let i=0;i<=6;i++){const p=lo+(hi-lo)*i/6,y=Y(p);x.strokeStyle='#eef1f6';x.beginPath();x.moveTo(0,y);x.lineTo(pw,y);x.stroke();x.fillStyle='#5b6472';x.textAlign='left';x.fillText(fmt(p),pw+6,y)}
+  vis.forEach((c,i)=>{if(c.k%8===0){x.fillStyle='#5b6472';x.textAlign='center';x.fillText(hhmm(c.k),X(i),H-10)}});
+  const lq=liq();
+  if(o.liq&&lq)[[lq.hi,lq.nh],[lq.lo,lq.nl]].forEach(([p,t])=>{
+    if(p<lo||p>hi)return;x.strokeStyle='#44506a';x.setLineDash([6,4]);x.beginPath();x.moveTo(0,Y(p));x.lineTo(pw,Y(p));x.stroke();x.setLineDash([]);
+    x.fillStyle='#44506a';x.textAlign='left';x.font='800 10px '+F;x.fillText(t,6,Y(p)-8);x.font='11px '+F;
+  });
+  if(o.sig&&trade){
+    const i0=trade.id-vis[0].id,xs=Math.max(0,X(Math.max(0,i0)));
+    x.fillStyle='rgba(10,155,74,.15)';x.fillRect(xs,Math.min(Y(trade.e),Y(trade.tp)),pw-xs,Math.abs(Y(trade.e)-Y(trade.tp)));
+    x.fillStyle='rgba(214,48,65,.15)';x.fillRect(xs,Math.min(Y(trade.e),Y(trade.sl)),pw-xs,Math.abs(Y(trade.e)-Y(trade.sl)));
+    x.strokeStyle='#000';x.setLineDash([2,3]);x.beginPath();x.moveTo(xs,Y(trade.e));x.lineTo(pw,Y(trade.e));x.stroke();x.setLineDash([]);
+    x.textAlign='right';x.font='800 11px '+F;
+    x.fillStyle=BLUE;x.fillText('Target 1:'+trade.rr.toFixed(1),pw-6,Y(trade.tp)+(trade.side>0?11:-11));
+    x.fillStyle='#d63041';x.fillText('Stop -1R',pw-6,Y(trade.sl)+(trade.side>0?-11:11));x.font='11px '+F;
+  }
+  vis.forEach((c,i)=>{
+    const up=c.c>=c.o,col=up?BLUE:'#000',xc=X(i),bw=Math.max(2,cw*.62);
+    x.strokeStyle=col;x.fillStyle=col;
+    x.beginPath();x.moveTo(xc,Y(c.h));x.lineTo(xc,Y(c.l));x.stroke();
+    x.fillRect(xc-bw/2,Math.min(Y(c.o),Y(c.c)),bw,Math.max(1,Math.abs(Y(c.o)-Y(c.c))));
+    if(c.sw){x.fillStyle='#8a6a00';x.textAlign='center';x.font='800 10px '+F;x.fillText('Sweep',xc,c.sw<0?Y(c.h)-9:Y(c.l)+9);x.font='11px '+F}
+    if(c.skip!==undefined){x.fillStyle='#5b6472';x.textAlign='center';x.font='800 10px '+F;x.fillText('Skipped 1:'+c.skip.toFixed(1),xc,Y(c.h)-9);x.font='11px '+F}
+  });
+  if(o.sig)log.forEach(L=>{
+    const i=L.id-vis[0].id;if(i<0)return;
+    const px=X(i),py=Y(L.e);x.fillStyle=L.r>0?'#0a9b4a':'#d63041';x.beginPath();
+    if(L.side>0){x.moveTo(px,py+5);x.lineTo(px-5,py+13);x.lineTo(px+5,py+13)}else{x.moveTo(px,py-5);x.lineTo(px-5,py-13);x.lineTo(px+5,py-13)}
+    x.fill();x.textAlign='center';x.font='800 11px '+F;x.fillText((L.r>0?'+':'')+L.r.toFixed(1)+'R',px,L.side>0?py+25:py-25);x.font='11px '+F;
+  });
+  const ly=Y(last.c);
+  x.strokeStyle='#000';x.setLineDash([3,3]);x.beginPath();x.moveTo(0,ly);x.lineTo(pw,ly);x.stroke();x.setLineDash([]);
+  x.fillStyle='#ffd21f';x.fillRect(pw,ly-10,AX,20);x.fillStyle='#000';x.textAlign='left';x.font='800 11px '+F;x.fillText(fmt(last.c),pw+6,ly);x.font='11px '+F;
+  if(hover){
+    const i=Math.max(0,Math.min(n-1,Math.floor((hover.x-off)/cw))),c=vis[i];
+    x.strokeStyle='#00000055';x.setLineDash([3,3]);x.beginPath();x.moveTo(X(i),0);x.lineTo(X(i),H);x.moveTo(0,hover.y);x.lineTo(pw,hover.y);x.stroke();x.setLineDash([]);
+    $('#read').innerHTML=`<b>${hhmm(c.k)}</b> Open <b>${fmt(c.o)}</b> High <b>${fmt(c.h)}</b> Low <b>${fmt(c.l)}</b> Close <b>${fmt(c.c)}</b>`;
+  }
+  status();
+}
+function drawEq(){
+  const[x,W,H]=fit($('#e')),n=eq.length,m=Math.max(4,...eq.map(Math.abs));
+  x.clearRect(0,0,W,H);
+  const X=i=>n<2?4:i/(n-1)*(W-8)+4,Y=v=>H/2-v/m*(H/2-14);
+  x.strokeStyle='#dfe4ee';x.beginPath();x.moveTo(0,Y(0));x.lineTo(W,Y(0));x.stroke();
+  if(n<2){x.fillStyle='#5b6472';x.font='12px '+F;x.fillText('Closed trades will plot here.',12,H/2-14);return}
+  x.beginPath();eq.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));
+  x.strokeStyle=BLUE;x.lineWidth=2.4;x.stroke();x.lineWidth=1;
+  x.lineTo(X(n-1),Y(0));x.lineTo(X(0),Y(0));x.fillStyle='rgba(11,42,158,.10)';x.fill();
+}
+
+let acc=0,prev=performance.now();
+function loop(t){
+  acc+=t-prev;prev=t;const step=110/speed;
+  if(running)while(acc>step){tick(false);acc-=step}else acc=0;
+  draw();drawEq();requestAnimationFrame(loop);
+}
+function pos(e){const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return{x:p.clientX-r.left,y:p.clientY-r.top}}
+cv.addEventListener('mousemove',e=>hover=pos(e));
+cv.addEventListener('mouseleave',()=>{hover=null;$('#read').textContent='Hover or touch the chart to read a candle.'});
+cv.addEventListener('touchstart',e=>hover=pos(e),{passive:true});
+cv.addEventListener('touchmove',e=>hover=pos(e),{passive:true});
+cv.addEventListener('touchend',()=>hover=null);
+
+const pg=$('#pairs');
+Object.keys(PAIRS).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===pair);b.onclick=()=>{pair=n;[...pg.children].forEach(c=>c.setAttribute('aria-pressed',c===b));init()};pg.appendChild(b)});
+document.querySelectorAll('#spd button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('#spd button').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const n=b.dataset.o;o[n]=!o[n];b.setAttribute('aria-pressed',o[n])});
+$('#play').onclick=e=>{running=!running;e.target.textContent=running?'Pause':'Play'};
+$('#reset').onclick=init;
+init();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
